@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Skin Raman Band Assignement
+{% endblock %}
+
+{% block main %}
+
+<div class="d-flex flex-column align-items-center justify-content-center">
+    {% if message %}
+    <p>{{ message }}</p>
+    {% endif %}
+    <form action="/admin/" method="POST" class="mt-4">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-primary">Admin Page</button>
+    </form>
+
+    <form action="/Telecharger-base-de-donnee/" method="POST" class="mt-4">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-primary">Download Database</button>
+    </form>
+
+    <form action="/AjoutDonnees/" method="POST" class="mt-4" enctype="multipart/form-data">
+        {% csrf_token %}
+        <input type="file" class="file-selector form-control" id="file" name="file" accept=".xls,.xlsx,.csv">
+        <div class="text-center" style="margin-top: 10px;">
+            <button type="submit" class="btn btn-primary">Upload Database</button>
+        </div>
+    </form>
+
+    <form action="/AjoutMotsCle/" method="POST" class="mt-4" enctype="multipart/form-data">
+        {% csrf_token %}
+        <input type="file" class="file-selector form-control" id="keyfile" name="keyfile" accept=".xls,.xlsx,.csv">
+        <div class="text-center" style="margin-top: 10px;">
+            <button type="submit" class="btn btn-primary">Add Keywords</button>
+        </div>
+    </form>
+
+    <form action="/SupDonnees/" method="POST" class="mt-4" enctype="multipart/form-data">
+        {% csrf_token %}
+        <input type="text" name="dateGraph" placeholder="Upload date of the graph" class="form-control w-auto param" required id="dateGraph">
+        <div class="text-center" style="margin-top: 10px;">
+            <button type="submit" class="btn btn-primary">Delete Graph</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Skin Raman Band Assignement
+{% endblock %}
+
+{% block main %}
+
+<h3 class="text-center">Article Statistics</h3>
+<div class="image-container">
+    <img src="data:image/png;base64,{{grapheArtDoc}}" alt="graphe number of article by document" height="auto" width="1000">
+</div>
+<div class="image-container">
+    <img src="data:image/png;base64,{{grapheDatePubli}}" alt="graphe Year of publication" height="auto" width="700">
+</div>
+
+<h3 class="text-center">Assignements Statistics</h3>
+<div class="image-container">
+    <img src="data:image/png;base64,{{grapheHeatMap}}" alt="graphe heat map number of assignements at each peak" height="auto" width="1100">
+</div>
+<div class="image-container">
+    <img src="data:image/png;base64,{{grapheAssiKey}}" alt="graphe number of assignements whare the keywords is found" height="auto" width="600">
+</div>
+
+{% endblock %}

@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Skin Raman Band Assignement
+{% endblock %}
+
+{% block main %}
+
+<div class="progress-steps">
+    <a href="/ImportFile/">
+    <div class="step active">
+      <div class="circle">1</div>
+      <div class="label">Import File</div>
+    </div>
+    </a>
+    <div class="line"></div>
+    <div class="step active">
+      <div class="circle">2</div>
+      <div class="label">Choose Range</div>
+    </div>
+    <div class="line"></div>
+    <div class="step">
+      <div class="circle">3</div>
+      <div class="label">Choose Result Format</div>
+    </div>
+    <div class="line"></div>
+    <div class="step">
+      <div class="circle">4</div>
+      <div class="label">Result</div>
+    </div>
+  </div>
+
+<div class="d-flex flex-column align-items-center justify-content-center">
+    <form enctype="multipart/form-data" action="/Graphe/" method="post">
+        {% csrf_token %}
+        <h2 class="text-center">{{titre}}</h2> 
+        <div class="d-flex flex-column align-items-center justify-content-center">
+            <input type="text" name="fileName" value="{{ nomFichier }}" class="form-control w-auto param" required id="fileName">
+        </div>
+        <div class="image-container graphe">
+            <img src="data:image/png;base64,{{graphe}}" alt="your graphe" height="300" width="auto">
+        </div>
+        <h2 class="text-center">{{option}} the wave limit and Treshold</h2>
+        <div class="mb-3 text-center">
+            <label for="tresh" class="form-label">Treshold</label>
+            <div class="treshform">
+                {% if paraEnter %}
+                <input type="number" min="0" step="0.001" name="tresh" placeholder="0,035" value={{treshold}} class="form-control param" required id="tresh">
+                {% else %}
+                <input type="number" min="0" step="0.001" name="tresh" placeholder="0,035" class="form-control param" required id="tresh">
+                {% endif %}
+            </div>
+        </div>
+        <div class="mb-3 text-center" >
+            <label for="exclude" class="form-label">Exclude between:</label>
+            <div class="waveLimit">
+                {% if paraEnter %}
+                <input type="number" min="0" step="1" name="waveMin" placeholder="1700" value="{{waveMin}}" class="form-control w-auto param" id="waveMin">
+                {% else %}
+                <input type="number" min="0" step="1" name="waveMin" placeholder="1700" class="form-control w-auto param" id="waveMin">
+                {% endif %}
+                <label for="between" class="form-label my-auto">-</label>
+                {% if paraEnter %}
+                <input type="number" min="0" step="1" name="waveMax" placeholder="2500" value="{{waveMax}}" class="form-control w-auto param" id="waveMax">
+                {% else %}
+                <input type="number" min="0" step="1" name="waveMax" placeholder="2500" class="form-control w-auto param" id="waveMax">
+                {% endif %}
+                <span class="form-label my-auto">cm⁻¹</span>
+            </div>
+        </div>
+        <div class="text-center">
+            <button type="submit" class="btn btn-primary">Find Peak</button>
+        </div>
+    </form>
+    <form action="/Generate/" method="post">
+        {% csrf_token %}
+        <div class="text-center">
+        {% if paraEnter %}
+            <button type="submit" class="btn btn-primary confirmBtn">Confirm Choice</button>
+        {% else %}
+            <button type="submit" class="btn btn-primary confirmBtn" disabled title="Please put parameters and find peak before">Confirm Choice</button>
+        {% endif %}
+        </div>
+    </form>
+</div>
+
+<script>
+    const waveMin = document.getElementById("waveMin");
+    const waveMax = document.getElementById("waveMax");
+
+    function updateWaveMaxMin() {
+        const minVal = parseInt(waveMin.value);
+        if (!isNaN(minVal)) {
+            waveMax.min = minVal;
+            if (parseInt(waveMax.value) < minVal) {
+                waveMax.value = minVal;
+            }
+        }
+    }
+    
+    waveMin.addEventListener("input", updateWaveMaxMin);
+    window.addEventListener("DOMContentLoaded", updateWaveMaxMin);
+</script>
+
+{% endblock %}

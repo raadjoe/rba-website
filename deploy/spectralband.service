@@ -1,0 +1,18 @@
+# Example systemd unit for Spectral Band (Gunicorn).
+# Copy to /etc/systemd/system/spectralband.service and adjust paths.
+# Then: sudo systemctl daemon-reload && sudo systemctl enable spectralband && sudo systemctl start spectralband
+
+[Unit]
+Description=Spectral Band Django application (Gunicorn)
+After=network.target
+
+[Service]
+User=www-data
+Group=www-data
+WorkingDirectory=/path/to/rba-website/SpectralBand
+Environment="PATH=/path/to/rba-website/.venv/bin"
+ExecStart=/path/to/rba-website/.venv/bin/gunicorn SpectralBand.wsgi:application --bind 127.0.0.1:8000
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

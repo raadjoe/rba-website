@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Skin Raman Band Assignement
+{% endblock %}
+
+{% block main %}
+
+<div class="progress-steps">
+    <a href="/ImportFile/">
+    <div class="step active">
+      <div class="circle">1</div>
+      <div class="label">Import File</div>
+    </div>
+    </a>
+    <div class="line"></div>
+    <a href="/Graphe/">
+    <div class="step active">
+      <div class="circle">2</div>
+      <div class="label">Choose Range</div>
+    </div>
+    </a>
+    <div class="line"></div>
+    <div class="step active">
+      <div class="circle">3</div>
+      <div class="label">Choose Result Format</div>
+    </div>
+    <div class="line"></div>
+    <div class="step">
+      <div class="circle">4</div>
+      <div class="label">Result</div>
+    </div>
+  </div>
+
+<h2 class="text-center">How do you want your results ?</h2>
+<div class="image-container graphe">
+    <img src="data:image/png;base64,{{graphe}}" alt="your graphe" height="300" width="auto">
+</div>
+<h4 class="text-center">Find Assignments</h4>
+<div class="d-flex flex-column align-items-center justify-content-center">
+    <form enctype="multipart/form-data" action="/Result/" method="post">
+        {% csrf_token %}
+        <div class="mb-3 text-center">
+            <label for="tolerance" class="form-label">Search tolerance (cm⁻¹)</label>
+            <div class="treshform">
+                <input type="number" min="0" step="1" name="tolerance" value="1" class="form-control" required id="tolerance">
+            </div>
+        </div>
+        <div class="requirement">
+            <div class="centered-form">
+                <h6>Assignments formats</h6>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" id="raw1" name="choixRaw" value="1" checked>
+                    <label class="form-check-label" for="raw1">Raw assignments straight from articles</label>
+                </div>           
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" id="raw2" name="choixRaw" value="2">
+                    <label class="form-check-label" for="raw2">Based on Keywords (graphical report)</label>
+                </div>
+            </div>
+            <div class="centered-form">
+                <h6>References formats</h6>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" id="doi1" name="choixDoi" value="1" checked>
+                    <label class="form-check-label" for="doi1">Full citations</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" id="doi2" name="choixDoi" value="2">
+                    <label class="form-check-label" for="doi2">Only DOI's</label>
+               </div>
+            </div>
+        </div>
+        
+        <div class="text-center">
+            <button type="submit" class="btn btn-primary">Generate results</button>
+        </div>
+    </form>
+</div>
+
+{% endblock %}

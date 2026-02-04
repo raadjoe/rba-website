@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Skin Raman Band Assignement
+{% endblock %}
+
+{% block main %}
+
+<h2 class="text-center">Connexion</h2>
+
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-danger">{{ message }}</div>
+    {% endfor %}
+{% endif %}
+
+
+<div class="d-flex flex-column align-items-center justify-content-center">
+    <!-- connection avec google -->
+    <h4>For User</h4>
+    <a href="{% url 'social:begin' 'google-oauth2' %}">Login with Google</a>
+    <p class="use-conditions">
+    By clicking "Login with Google", you consent to the collection and storage of your email address, first name, and last name in our database. This information is used solely to verify that you properly reference us when publishing your results.
+    </p>
+</div>
+
+{% endblock %}

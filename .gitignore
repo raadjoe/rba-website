@@ -1,0 +1,33 @@
+# Secrets and local config
+SpectralBand/SpectralBand/secretsettings.py
+
+# Database
+*.sqlite3
+db.sqlite3
+
+# Static and media (generated)
+staticfiles/
+media/
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+*.swp
+*.swo
